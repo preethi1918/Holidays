@@ -34,7 +34,7 @@ export const ToastContainer: React.FC<ToastProps> = ({ toasts, onDismiss }) => {
                 </div>
               )}
               {toast.type === 'info' && (
-                <div className="w-7 h-7 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center">
+                <div className="w-7 h-7 rounded-full bg-blue-50 text-[#2874F0] flex items-center justify-center">
                   <Info className="w-4 h-4 stroke-[2.5]" />
                 </div>
               )}

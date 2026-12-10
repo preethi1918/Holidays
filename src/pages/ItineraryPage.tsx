@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Calendar, Clock, MapPin, Sparkles, Navigation, Plus, ArrowLeft, CheckCircle2, ChevronRight, Share2, Printer } from 'lucide-react';
+import { Calendar, Clock, MapPin, Navigation, ArrowLeft, Printer } from 'lucide-react';
 import { TravelPackage, ActivityItem } from '../types';
 
 interface ItineraryPageProps {
@@ -18,16 +18,16 @@ export const ItineraryPage: React.FC<ItineraryPageProps> = ({
 
   if (!packageData) {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center p-6 text-center">
-        <div className="space-y-3">
-          <Calendar className="w-12 h-12 text-neutral-300 mx-auto" />
-          <h3 className="text-lg font-bold text-neutral-800">No active itinerary selected</h3>
-          <p className="text-xs text-neutral-500 max-w-xs">
-            Browse our curated packages or use AI Trip Planner to generate a custom timeline.
+      <div className="min-h-[60vh] bg-[#F1F3F6] flex items-center justify-center p-6 text-center">
+        <div className="bg-white border border-slate-200 rounded-md p-8 space-y-3 shadow-xs">
+          <Calendar className="w-12 h-12 text-[#2874F0] mx-auto" />
+          <h3 className="text-lg font-extrabold text-slate-900">No active itinerary selected</h3>
+          <p className="text-xs text-slate-500 max-w-xs mx-auto">
+            Browse our curated holiday packages or use AI Trip Planner to generate a custom timeline.
           </p>
           <button
             onClick={onBack}
-            className="px-5 py-2 rounded-xl bg-amber-400 text-neutral-950 font-bold text-xs"
+            className="px-5 py-2 rounded-sm bg-[#FFE500] hover:bg-[#f5dc00] text-slate-900 font-extrabold text-xs cursor-pointer"
           >
             Explore Packages
           </button>
@@ -40,39 +40,39 @@ export const ItineraryPage: React.FC<ItineraryPageProps> = ({
   const currentDay = days.find((d) => d.dayNumber === selectedDayNumber) || days[0];
 
   return (
-    <div id="itinerary-page-root" className="bg-neutral-50/50 min-h-screen py-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+    <div id="itinerary-page-root" className="bg-[#F1F3F6] min-h-screen py-6 pb-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
         {/* Top Header */}
-        <div className="bg-white p-6 rounded-3xl border border-neutral-200/80 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="bg-white p-5 rounded-md border border-slate-200 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-1">
               <button
                 onClick={onBack}
-                className="p-1 rounded-lg text-neutral-400 hover:text-neutral-800 transition-colors"
+                className="p-1 rounded-sm text-slate-500 hover:text-[#2874F0] hover:bg-blue-50 transition-colors cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" />
               </button>
-              <span className="text-xs font-bold uppercase tracking-wider text-amber-600">
-                Visual Day-by-Day Timeline
+              <span className="text-xs font-bold uppercase tracking-wider text-[#2874F0]">
+                Day-by-Day Holiday Timeline
               </span>
             </div>
-            <h1 className="text-2xl font-black text-neutral-900 tracking-tight">{packageData.name}</h1>
-            <p className="text-xs text-neutral-500 mt-0.5 flex items-center gap-2">
-              <span>{packageData.duration}</span> • <span>{packageData.destination}, {packageData.country}</span>
+            <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">{packageData.name}</h1>
+            <p className="text-xs text-slate-500 mt-0.5 flex items-center gap-2">
+              <span>{packageData.duration}</span> · <span>{packageData.destination}, {packageData.country}</span>
             </p>
           </div>
 
           <div className="flex items-center gap-2">
             <button
               onClick={() => window.print()}
-              className="px-3.5 py-2 rounded-xl border border-neutral-200 hover:bg-neutral-50 text-xs font-bold text-neutral-700 flex items-center gap-1.5"
+              className="px-3.5 py-2 rounded-sm border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700 flex items-center gap-1.5 cursor-pointer"
             >
-              <Printer className="w-3.5 h-3.5" />
+              <Printer className="w-3.5 h-3.5 text-[#2874F0]" />
               <span>Print Itinerary</span>
             </button>
             <button
               onClick={() => onBookPackage(packageData)}
-              className="px-6 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-neutral-950 font-black text-xs shadow-xs"
+              className="px-6 py-2.5 rounded-sm bg-[#FFE500] hover:bg-[#f5dc00] text-slate-900 font-extrabold text-xs shadow-xs cursor-pointer"
             >
               Book This Package
             </button>
@@ -80,7 +80,7 @@ export const ItineraryPage: React.FC<ItineraryPageProps> = ({
         </div>
 
         {/* Day Selector Tabs */}
-        <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-none">
+        <div className="flex gap-2 overflow-x-auto pb-1">
           {days.map((day) => (
             <button
               key={day.dayNumber}
@@ -88,13 +88,19 @@ export const ItineraryPage: React.FC<ItineraryPageProps> = ({
                 setSelectedDayNumber(day.dayNumber);
                 setSelectedActivity(null);
               }}
-              className={`px-5 py-3 rounded-2xl text-xs font-bold transition-all shrink-0 flex items-center gap-2 ${
+              className={`px-4 py-2.5 rounded-sm text-xs font-bold transition-all shrink-0 flex items-center gap-2 cursor-pointer ${
                 selectedDayNumber === day.dayNumber
-                  ? 'bg-neutral-900 text-white shadow-md'
-                  : 'bg-white text-neutral-600 border border-neutral-200/80 hover:bg-neutral-50'
+                  ? 'bg-[#2874F0] text-white shadow-sm'
+                  : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
               }`}
             >
-              <span className="w-5 h-5 rounded-full bg-amber-400 text-neutral-950 flex items-center justify-center text-[10px] font-black">
+              <span
+                className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-extrabold ${
+                  selectedDayNumber === day.dayNumber
+                    ? 'bg-[#FFE500] text-slate-900'
+                    : 'bg-[#F1F3F6] text-slate-800'
+                }`}
+              >
                 {day.dayNumber}
               </span>
               <span>Day {day.dayNumber}</span>
@@ -103,73 +109,68 @@ export const ItineraryPage: React.FC<ItineraryPageProps> = ({
         </div>
 
         {/* 2-Column Itinerary & Interactive Map */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* LEFT: TIMELINE OF ACTIVITIES (7 Cols) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          {/* LEFT: TIMELINE OF ACTIVITIES */}
           <div className="lg:col-span-7 space-y-6">
-            <div className="bg-white p-6 sm:p-8 rounded-3xl border border-neutral-200/80 shadow-xs">
-              <div className="mb-6 border-b border-neutral-100 pb-4">
-                <span className="text-xs font-extrabold text-amber-600 uppercase tracking-wider">
+            <div className="bg-white p-5 sm:p-6 rounded-md border border-slate-200 shadow-xs">
+              <div className="mb-6 border-b border-slate-100 pb-4">
+                <span className="text-xs font-extrabold text-[#2874F0] uppercase tracking-wider">
                   Day {currentDay.dayNumber} Focus
                 </span>
-                <h2 className="text-xl font-black text-neutral-900 mt-0.5">{currentDay.title}</h2>
-                <p className="text-xs text-neutral-500 mt-1">{currentDay.theme}</p>
+                <h2 className="text-xl font-extrabold text-slate-900 mt-0.5">{currentDay.title}</h2>
+                <p className="text-xs text-slate-500 mt-1">{currentDay.theme}</p>
               </div>
 
-              {/* Timeline Items */}
-              <div className="relative pl-6 space-y-8 before:absolute before:left-2 before:top-3 before:bottom-3 before:w-0.5 before:bg-neutral-200">
-                {currentDay.activities.map((act, index) => {
+              <div className="relative pl-6 space-y-6 before:absolute before:left-2 before:top-3 before:bottom-3 before:w-0.5 before:bg-slate-200">
+                {currentDay.activities.map((act) => {
                   const isHighlighted = selectedActivity?.id === act.id;
                   return (
                     <div
                       key={act.id}
                       onClick={() => setSelectedActivity(act)}
-                      className={`relative cursor-pointer group transition-all ${
-                        isHighlighted ? 'scale-[1.02]' : ''
-                      }`}
+                      className="relative cursor-pointer group transition-all"
                     >
-                      {/* Timeline Dot */}
                       <div
                         className={`absolute -left-6 top-1.5 w-4.5 h-4.5 rounded-full border-2 transition-all flex items-center justify-center ${
                           isHighlighted
-                            ? 'bg-amber-400 border-amber-500 ring-4 ring-amber-400/20'
-                            : 'bg-white border-neutral-400 group-hover:border-neutral-700'
+                            ? 'bg-[#FFE500] border-[#2874F0] ring-4 ring-[#2874F0]/20'
+                            : 'bg-white border-slate-400 group-hover:border-[#2874F0]'
                         }`}
                       >
-                        <div className="w-1.5 h-1.5 rounded-full bg-neutral-900" />
+                        <div className="w-1.5 h-1.5 rounded-full bg-[#2874F0]" />
                       </div>
 
-                      {/* Card Content */}
                       <div
-                        className={`p-4 rounded-2xl border transition-all ${
+                        className={`p-4 rounded-md border transition-all ${
                           isHighlighted
-                            ? 'bg-amber-50/30 border-amber-400 shadow-sm'
-                            : 'bg-neutral-50/50 border-neutral-100 hover:border-neutral-200 hover:bg-neutral-50'
+                            ? 'bg-blue-50/40 border-[#2874F0] shadow-xs'
+                            : 'bg-[#F1F3F6]/60 border-slate-200/80 hover:border-slate-300 hover:bg-white'
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2 mb-1.5">
                           <div className="flex items-center gap-2">
-                            <span className="text-xs font-black text-neutral-900 flex items-center gap-1">
-                              <Clock className="w-3.5 h-3.5 text-amber-500" />
+                            <span className="text-xs font-extrabold text-slate-900 flex items-center gap-1 tabular-nums">
+                              <Clock className="w-3.5 h-3.5 text-[#2874F0]" />
                               {act.time}
                             </span>
-                            <span className="text-[11px] text-neutral-400 font-medium">({act.duration})</span>
+                            <span className="text-[11px] text-slate-400 font-medium">({act.duration})</span>
                           </div>
-                          <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded-md bg-white border border-neutral-200 text-neutral-700">
+                          <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded-sm bg-white border border-slate-200 text-slate-700">
                             {act.category}
                           </span>
                         </div>
 
-                        <h4 className="text-sm font-extrabold text-neutral-900 group-hover:text-amber-600 transition-colors">
+                        <h4 className="text-sm font-extrabold text-slate-900 group-hover:text-[#2874F0] transition-colors">
                           {act.title}
                         </h4>
-                        <p className="text-xs text-neutral-600 mt-1 leading-relaxed">{act.description}</p>
+                        <p className="text-xs text-slate-600 mt-1 leading-relaxed">{act.description}</p>
 
-                        <div className="pt-2 mt-2 border-t border-neutral-200/60 flex items-center justify-between text-xs text-neutral-500">
+                        <div className="pt-2 mt-2 border-t border-slate-200/60 flex items-center justify-between text-xs text-slate-500">
                           <span className="flex items-center gap-1">
-                            <MapPin className="w-3.5 h-3.5 text-neutral-400" />
+                            <MapPin className="w-3.5 h-3.5 text-[#2874F0]" />
                             {act.location}
                           </span>
-                          {act.cost && <span className="font-bold text-neutral-900">{act.cost}</span>}
+                          {act.cost && <span className="font-bold text-[#388E3C]">{act.cost}</span>}
                         </div>
                       </div>
                     </div>
@@ -179,58 +180,53 @@ export const ItineraryPage: React.FC<ItineraryPageProps> = ({
             </div>
           </div>
 
-          {/* RIGHT: INTERACTIVE ROUTE & MAP DISPLAY (5 Cols) */}
+          {/* RIGHT: ROUTE & MAP DISPLAY */}
           <div className="lg:col-span-5">
-            <div className="bg-neutral-900 rounded-3xl p-6 shadow-xl border border-neutral-800 text-white sticky top-24 space-y-4">
-              <div className="flex items-center justify-between border-b border-neutral-800 pb-3">
+            <div className="bg-[#172337] rounded-md p-6 shadow-md border border-slate-700 text-white sticky top-24 space-y-4">
+              <div className="flex items-center justify-between border-b border-slate-700 pb-3">
                 <div className="flex items-center gap-2">
-                  <Navigation className="w-4 h-4 text-emerald-400" />
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-300">Live Route Map</h3>
+                  <Navigation className="w-4 h-4 text-[#FFE500]" />
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-200">Day Route Overview</h3>
                 </div>
-                <span className="text-[11px] text-neutral-400">Day {currentDay.dayNumber} Locations</span>
+                <span className="text-[11px] text-slate-400">Day {currentDay.dayNumber} Stops</span>
               </div>
 
-              {/* Geographic Visual Simulation */}
-              <div className="relative h-64 rounded-2xl bg-neutral-950 overflow-hidden border border-neutral-800 flex items-center justify-center">
-                <div className="absolute inset-0 bg-[radial-gradient(#3f3f46_1px,transparent_1px)] [background-size:12px_12px] opacity-40" />
-
-                {/* Simulated Path & Pins */}
-                <div className="relative w-full h-full p-6 flex flex-col justify-between">
-                  {currentDay.activities.map((act, idx) => {
-                    const isSelected = selectedActivity?.id === act.id;
-                    return (
-                      <div
-                        key={act.id}
-                        onClick={() => setSelectedActivity(act)}
-                        className={`flex items-center gap-3 p-2 rounded-xl cursor-pointer transition-all ${
-                          isSelected ? 'bg-amber-400 text-neutral-950 font-bold' : 'bg-neutral-800/80 hover:bg-neutral-800'
+              <div className="relative min-h-64 rounded-md bg-slate-900 overflow-hidden border border-slate-800 p-4 flex flex-col justify-between gap-2.5">
+                {currentDay.activities.map((act, idx) => {
+                  const isSelected = selectedActivity?.id === act.id;
+                  return (
+                    <div
+                      key={act.id}
+                      onClick={() => setSelectedActivity(act)}
+                      className={`flex items-center gap-3 p-2.5 rounded-sm cursor-pointer transition-all ${
+                        isSelected ? 'bg-[#FFE500] text-slate-900 font-bold' : 'bg-slate-800/80 hover:bg-slate-800'
+                      }`}
+                    >
+                      <span
+                        className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-extrabold shrink-0 ${
+                          isSelected ? 'bg-[#2874F0] text-white' : 'bg-[#FFE500] text-slate-900'
                         }`}
                       >
-                        <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-black ${
-                          isSelected ? 'bg-neutral-950 text-white' : 'bg-amber-400 text-neutral-950'
-                        }`}>
-                          {idx + 1}
-                        </span>
-                        <div className="min-w-0 flex-1">
-                          <p className="text-xs truncate">{act.title}</p>
-                          <span className="text-[10px] opacity-70 block truncate">{act.location}</span>
-                        </div>
+                        {idx + 1}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-xs truncate">{act.title}</p>
+                        <span className="text-[10px] opacity-75 block truncate">{act.location}</span>
                       </div>
-                    );
-                  })}
-                </div>
+                    </div>
+                  );
+                })}
               </div>
 
-              {/* Selected Activity Spotlight */}
               {selectedActivity ? (
-                <div className="p-4 rounded-2xl bg-neutral-800/60 border border-neutral-700 space-y-1 animate-in fade-in">
-                  <span className="text-[10px] font-bold text-amber-400 uppercase">Selected Stop</span>
+                <div className="p-4 rounded-md bg-slate-800/80 border border-slate-700 space-y-1">
+                  <span className="text-[10px] font-bold text-[#FFE500] uppercase">Selected Stop</span>
                   <h4 className="text-sm font-bold text-white">{selectedActivity.title}</h4>
-                  <p className="text-xs text-neutral-300">{selectedActivity.location}</p>
+                  <p className="text-xs text-slate-300">{selectedActivity.location}</p>
                 </div>
               ) : (
-                <p className="text-xs text-neutral-500 text-center py-2">
-                  Click any activity on the timeline to spotlight details.
+                <p className="text-xs text-slate-400 text-center py-2">
+                  Click any stop to highlight activity details.
                 </p>
               )}
             </div>

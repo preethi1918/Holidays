@@ -105,7 +105,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         if (res.needsEmailConfirmation) {
           onSuccess(res.user, 'Account created! Please check your email inbox to verify your account.');
         } else {
-          onSuccess(res.user, 'Account created! Welcome to TravelWise.');
+          onSuccess(res.user, 'Account created! Welcome to Friendly Holidays.');
         }
         onClose();
       } catch (err: any) {
@@ -165,10 +165,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 10 }}
             id="auth-modal-card"
-            className="relative w-full max-w-md bg-white rounded-3xl shadow-2xl border border-neutral-100 overflow-hidden z-10"
+            className="relative w-full max-w-md bg-white rounded-md shadow-2xl border border-slate-200 overflow-hidden z-10"
           >
             {/* Header Tabs */}
-            <div className="flex border-b border-neutral-100 bg-neutral-50/70 p-1.5">
+            <div className="flex border-b border-slate-200 bg-[#2874F0] p-1.5 gap-1">
               <button
                 type="button"
                 id="tab-btn-login"
@@ -176,11 +176,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   setMode('login');
                   setError(null);
                 }}
-                className={`flex-1 py-2.5 rounded-2xl text-sm font-bold transition-all ${
-                  mode === 'login' ? 'bg-white text-neutral-900 shadow-xs' : 'text-neutral-500 hover:text-neutral-800'
+                className={`flex-1 py-2.5 rounded-sm text-sm font-bold transition-all cursor-pointer ${
+                  mode === 'login' ? 'bg-white text-[#2874F0] shadow-xs' : 'text-blue-100 hover:text-white'
                 }`}
               >
-                Sign In
+                Login
               </button>
               <button
                 type="button"
@@ -189,8 +189,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   setMode('register');
                   setError(null);
                 }}
-                className={`flex-1 py-2.5 rounded-2xl text-sm font-bold transition-all ${
-                  mode === 'register' ? 'bg-white text-neutral-900 shadow-xs' : 'text-neutral-500 hover:text-neutral-800'
+                className={`flex-1 py-2.5 rounded-sm text-sm font-bold transition-all cursor-pointer ${
+                  mode === 'register' ? 'bg-white text-[#2874F0] shadow-xs' : 'text-blue-100 hover:text-white'
                 }`}
               >
                 Create Account
@@ -199,8 +199,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
             {/* Close Button */}
             <button
+              type="button"
               onClick={onClose}
-              className="absolute top-3.5 right-3.5 p-2 rounded-xl text-neutral-400 hover:text-neutral-700 hover:bg-neutral-100 transition-colors"
+              className="absolute top-3.5 right-3.5 p-1.5 rounded-sm text-white/80 hover:text-white hover:bg-white/15 transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -208,13 +209,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             {/* Form Content */}
             <div className="p-6 md:p-8">
               <div className="mb-6">
-                <h3 className="text-xl font-black text-neutral-900 tracking-tight">
-                  {mode === 'login' ? 'Welcome back to AeroVoyage' : 'Begin Your Travel Journey'}
+                <h3 className="text-xl font-extrabold text-slate-900 tracking-tight">
+                  {mode === 'login' ? 'Welcome back to Friendly Holidays' : 'Join Friendly Holidays'}
                 </h3>
-                <p className="text-xs text-neutral-500 mt-1">
+                <p className="text-xs text-slate-500 mt-1">
                   {mode === 'login'
-                    ? 'Access your saved trips, flight alerts, and member discounts.'
-                    : 'Join thousands of explorers booking seamless flights & holidays.'}
+                    ? 'Access your saved holiday packages, bookings, and member offers.'
+                    : 'Create an account for instant booking confirmations and exclusive deals.'}
                 </p>
               </div>
 
@@ -238,7 +239,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder="e.g. Preethi Ravi"
-                        className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-neutral-200 focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20 text-sm font-medium text-neutral-900 transition-all outline-hidden"
+                        className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 focus:border-[#2874F0] focus:ring-2 focus:ring-[#2874F0]/15 text-sm font-medium text-neutral-900 transition-all outline-hidden"
                       />
                     </div>
                   </div>
@@ -254,7 +255,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="name@example.com"
-                      className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-neutral-200 focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20 text-sm font-medium text-neutral-900 transition-all outline-hidden"
+                      className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 focus:border-[#2874F0] focus:ring-2 focus:ring-[#2874F0]/15 text-sm font-medium text-neutral-900 transition-all outline-hidden"
                     />
                   </div>
                 </div>
@@ -270,7 +271,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
                           placeholder="+91 98450..."
-                          className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-neutral-200 focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20 text-xs font-medium text-neutral-900 transition-all outline-hidden"
+                          className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-200 focus:border-[#2874F0] focus:ring-2 focus:ring-[#2874F0]/15 text-xs font-medium text-neutral-900 transition-all outline-hidden"
                         />
                       </div>
                     </div>
@@ -281,7 +282,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                         <select
                           value={country}
                           onChange={(e) => setCountry(e.target.value)}
-                          className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-neutral-200 focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20 text-xs font-medium text-neutral-900 transition-all outline-hidden bg-white"
+                          className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-200 focus:border-[#2874F0] focus:ring-2 focus:ring-[#2874F0]/15 text-xs font-medium text-neutral-900 transition-all outline-hidden bg-white"
                         >
                           <option value="India">India</option>
                           <option value="United States">United States</option>
@@ -302,7 +303,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                       <button
                         type="button"
                         onClick={handleForgotPassword}
-                        className="text-xs text-amber-600 hover:text-amber-700 font-semibold"
+                        className="text-xs text-[#2874F0] hover:underline font-semibold cursor-pointer"
                       >
                         Forgot Password?
                       </button>
@@ -316,7 +317,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="••••••••"
-                      className="w-full pl-10 pr-10 py-2.5 rounded-xl border border-neutral-200 focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20 text-sm font-medium text-neutral-900 transition-all outline-hidden"
+                      className="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-200 focus:border-[#2874F0] focus:ring-2 focus:ring-[#2874F0]/15 text-sm font-medium text-neutral-900 transition-all outline-hidden"
                     />
                     <button
                       type="button"
@@ -361,7 +362,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                         value={confirmPassword}
                         onChange={(e) => setConfirmPassword(e.target.value)}
                         placeholder="••••••••"
-                        className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-neutral-200 focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20 text-sm font-medium text-neutral-900 transition-all outline-hidden"
+                        className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 focus:border-[#2874F0] focus:ring-2 focus:ring-[#2874F0]/15 text-sm font-medium text-neutral-900 transition-all outline-hidden"
                       />
                     </div>
                   </div>
@@ -375,9 +376,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                       id="remember-me"
                       checked={rememberMe}
                       onChange={(e) => setRememberMe(e.target.checked)}
-                      className="w-4 h-4 rounded text-amber-500 focus:ring-amber-400 border-neutral-300"
+                      className="w-4 h-4 rounded-xs accent-[#2874F0] border-slate-300"
                     />
-                    <label htmlFor="remember-me" className="text-xs text-neutral-600 select-none">
+                    <label htmlFor="remember-me" className="text-xs text-slate-600 select-none">
                       Remember this browser for 30 days
                     </label>
                   </div>
@@ -388,12 +389,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                       id="terms-privacy"
                       checked={agreeTerms}
                       onChange={(e) => setAgreeTerms(e.target.checked)}
-                      className="w-4 h-4 rounded text-amber-500 focus:ring-amber-400 border-neutral-300 mt-0.5"
+                      className="w-4 h-4 rounded-xs accent-[#2874F0] border-slate-300 mt-0.5"
                     />
-                    <label htmlFor="terms-privacy" className="text-xs text-neutral-600 leading-relaxed select-none">
+                    <label htmlFor="terms-privacy" className="text-xs text-slate-600 leading-relaxed select-none">
                       I agree to the{' '}
-                      <span className="text-amber-600 font-semibold underline cursor-pointer">Terms of Service</span> and{' '}
-                      <span className="text-amber-600 font-semibold underline cursor-pointer">Privacy Policy</span>.
+                      <span className="text-[#2874F0] font-semibold underline cursor-pointer">Terms of Service</span> and{' '}
+                      <span className="text-[#2874F0] font-semibold underline cursor-pointer">Privacy Policy</span>.
                     </label>
                   </div>
                 )}
@@ -403,12 +404,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   type="submit"
                   disabled={loading}
                   id="auth-submit-btn"
-                  className="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-500 text-neutral-950 font-bold text-sm transition-all shadow-sm active:scale-98 disabled:opacity-50 flex items-center justify-center gap-2 mt-4"
+                  className="w-full py-3 rounded-sm bg-[#FFE500] hover:bg-[#f5dc00] text-slate-900 font-extrabold text-sm transition-all shadow-sm active:scale-98 disabled:opacity-50 flex items-center justify-center gap-2 mt-4 cursor-pointer"
                 >
                   {loading ? (
-                    <div className="w-5 h-5 border-2 border-neutral-950 border-t-transparent rounded-full animate-spin" />
+                    <div className="w-5 h-5 border-2 border-slate-900 border-t-transparent rounded-full animate-spin" />
                   ) : mode === 'login' ? (
-                    'Sign In to Account'
+                    'Login to Friendly Holidays'
                   ) : (
                     'Create Account'
                   )}

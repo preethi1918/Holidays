@@ -1,11 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --color-brand-yellow: #FFC107;
-  --color-brand-yellow-hover: #ffca2c;
-  --color-brand-green: #10B981;
-  --color-brand-green-hover: #059669;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --color-fk-blue: #2874F0;
+  --color-fk-blue-dark: #1c5ed6;
+  --color-fk-yellow: #FFE500;
+  --color-fk-yellow-hover: #f5dc00;
+  --color-fk-bg: #F1F3F6;
+  --color-fk-green: #388E3C;
+  --color-fk-orange: #FB641B;
 }
 
 @layer utilities {
@@ -21,5 +24,5 @@
 html {
   scroll-behavior: smooth;
   font-family: var(--font-sans);
+  background-color: #F1F3F6;
 }
-

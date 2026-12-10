@@ -145,6 +145,11 @@ export interface TravelPackage {
     paymentTerms: string;
     bestTimeToVisit: string;
   };
+  category?: 'domestic' | 'international' | 'honeymoon' | 'adventure' | 'weekend';
+  categories?: string[];
+  isDomestic?: boolean;
+  isBestSeller?: boolean;
+  isOffer?: boolean;
   itinerary: ItineraryDay[];
 }
 
@@ -153,6 +158,7 @@ export interface Destination {
   name: string;
   country: string;
   region: string;
+  isDomestic?: boolean;
   image: string;
   rating: number;
   reviewsCount: number;

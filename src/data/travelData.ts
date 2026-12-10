@@ -6,7 +6,8 @@ export const INITIAL_DESTINATIONS: Destination[] = [
     name: 'Bali',
     country: 'Indonesia',
     region: 'Southeast Asia',
-    image: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1000&q=80',
+    isDomestic: false,
+    image: '/src/assets/images/pkg_bali_terraces_1796909574184.jpg',
     rating: 4.9,
     reviewsCount: 1420,
     startingPrice: 34999,
@@ -19,7 +20,8 @@ export const INITIAL_DESTINATIONS: Destination[] = [
     name: 'Dubai',
     country: 'United Arab Emirates',
     region: 'Middle East',
-    image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1000&q=80',
+    isDomestic: false,
+    image: '/src/assets/images/pkg_dubai_skyline_1796909575066.jpg',
     rating: 4.8,
     reviewsCount: 2310,
     startingPrice: 42500,
@@ -28,11 +30,26 @@ export const INITIAL_DESTINATIONS: Destination[] = [
     weather: '32°C Clear'
   },
   {
+    id: 'dest-kerala',
+    name: 'Kerala Backwaters',
+    country: 'India',
+    region: 'South India',
+    isDomestic: true,
+    image: '/src/assets/images/pkg_kerala_backwaters_1796909575165.jpg',
+    rating: 4.9,
+    reviewsCount: 1940,
+    startingPrice: 14999,
+    currency: '₹',
+    popularFor: ['Houseboats', 'Tea Hills', 'Ayurveda', 'Beaches'],
+    weather: '27°C Tropical'
+  },
+  {
     id: 'dest-swiss',
     name: 'Interlaken & Alps',
     country: 'Switzerland',
     region: 'Europe',
-    image: 'https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=1000&q=80',
+    isDomestic: false,
+    image: '/src/assets/images/pkg_swiss_alps_1796909575853.jpg',
     rating: 4.95,
     reviewsCount: 980,
     startingPrice: 89000,
@@ -41,37 +58,12 @@ export const INITIAL_DESTINATIONS: Destination[] = [
     weather: '18°C Mild'
   },
   {
-    id: 'dest-tokyo',
-    name: 'Tokyo & Kyoto',
-    country: 'Japan',
-    region: 'East Asia',
-    image: 'https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=1000&q=80',
-    rating: 4.9,
-    reviewsCount: 1840,
-    startingPrice: 78000,
-    currency: '₹',
-    popularFor: ['Cherry Blossoms', 'Tech & Anime', 'Ancient Shrines', 'Ramen'],
-    weather: '22°C Pleasant'
-  },
-  {
-    id: 'dest-santorini',
-    name: 'Santorini',
-    country: 'Greece',
-    region: 'Europe',
-    image: 'https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=1000&q=80',
-    rating: 4.85,
-    reviewsCount: 1670,
-    startingPrice: 68500,
-    currency: '₹',
-    popularFor: ['Caldera Views', 'Sunsets', 'White Architecture', 'Cruises'],
-    weather: '26°C Sunny'
-  },
-  {
     id: 'dest-maldives',
     name: 'Male & Atolls',
     country: 'Maldives',
     region: 'Indian Ocean',
-    image: 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1000&q=80',
+    isDomestic: false,
+    image: '/src/assets/images/pkg_maldives_honeymoon_1796909591152.jpg',
     rating: 4.92,
     reviewsCount: 2100,
     startingPrice: 56000,
@@ -80,30 +72,46 @@ export const INITIAL_DESTINATIONS: Destination[] = [
     weather: '29°C Tropical'
   },
   {
+    id: 'dest-goa',
+    name: 'Goa Coast',
+    country: 'India',
+    region: 'West India',
+    isDomestic: true,
+    image: '/src/assets/images/hero_adventure_banner_1796909574192.jpg',
+    rating: 4.75,
+    reviewsCount: 3120,
+    startingPrice: 9999,
+    currency: '₹',
+    popularFor: ['Beaches', 'Nightlife', 'Water Sports', 'Portuguese Heritage'],
+    weather: '29°C Breezy'
+  },
+  {
+    id: 'dest-manali',
+    name: 'Manali & Solang',
+    country: 'India',
+    region: 'North India',
+    isDomestic: true,
+    image: '/src/assets/images/pkg_swiss_alps_1796909575853.jpg',
+    rating: 4.82,
+    reviewsCount: 2480,
+    startingPrice: 12499,
+    currency: '₹',
+    popularFor: ['Snow Peaks', 'Paragliding', 'River Rafting', 'Cafes'],
+    weather: '14°C Crisp'
+  },
+  {
     id: 'dest-vietnam',
     name: 'Da Nang & Hoi An',
     country: 'Vietnam',
     region: 'Southeast Asia',
-    image: 'https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1000&q=80',
+    isDomestic: false,
+    image: '/src/assets/images/pkg_kerala_backwaters_1796909575165.jpg',
     rating: 4.8,
     reviewsCount: 1120,
     startingPrice: 28999,
     currency: '₹',
     popularFor: ['Lantern City', 'Golden Bridge', 'Street Food', 'Beaches'],
     weather: '27°C Sunny'
-  },
-  {
-    id: 'dest-phuket',
-    name: 'Phuket & Krabi',
-    country: 'Thailand',
-    region: 'Southeast Asia',
-    image: 'https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=1000&q=80',
-    rating: 4.75,
-    reviewsCount: 2900,
-    startingPrice: 26500,
-    currency: '₹',
-    popularFor: ['Island Hopping', 'Phi Phi Islands', 'Night Markets', 'Nightlife'],
-    weather: '30°C Warm'
   }
 ];
 
@@ -122,14 +130,17 @@ export const INITIAL_PACKAGES: TravelPackage[] = [
     price: 49999,
     originalPrice: 62000,
     currency: '₹',
-    heroImage: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/src/assets/images/pkg_dubai_skyline_1796909575066.jpg',
     gallery: [
-      'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1000&q=80',
-      'https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&w=1000&q=80',
-      'https://images.unsplash.com/photo-1580674684081-7617fbf3d745?auto=format&fit=crop&w=1000&q=80',
-      'https://images.unsplash.com/photo-1546412414-e1885259563a?auto=format&fit=crop&w=1000&q=80'
+      '/src/assets/images/pkg_dubai_skyline_1796909575066.jpg',
+      '/src/assets/images/hero_adventure_banner_1796909574192.jpg'
     ],
     badge: 'Bestseller',
+    category: 'international',
+    categories: ['international', 'adventure', 'offers'],
+    isDomestic: false,
+    isBestSeller: true,
+    isOffer: true,
     overview: 'Experience the magic of modern Arabia with our top-rated 5-day Dubai getaway. From the heights of Burj Khalifa 124th floor to an exhilarating 4x4 dune bashing adventure with BBQ dinner under starlit desert skies, this package seamlessly balances thrilling leisure, luxury hotel stays, and cultural discovery.',
     highlights: [
       'Burj Khalifa 124th & 125th Floor At The Top ticket with skip-the-line access',
@@ -338,14 +349,17 @@ export const INITIAL_PACKAGES: TravelPackage[] = [
     price: 38999,
     originalPrice: 48000,
     currency: '₹',
-    heroImage: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/src/assets/images/pkg_bali_terraces_1796909574184.jpg',
     gallery: [
-      'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1000&q=80',
-      'https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1000&q=80',
-      'https://images.unsplash.com/photo-1555400038-63f5ba517a47?auto=format&fit=crop&w=1000&q=80',
-      'https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=1000&q=80'
+      '/src/assets/images/pkg_bali_terraces_1796909574184.jpg',
+      '/src/assets/images/pkg_maldives_honeymoon_1796909591152.jpg'
     ],
     badge: 'Popular',
+    category: 'honeymoon',
+    categories: ['international', 'honeymoon', 'offers'],
+    isDomestic: false,
+    isBestSeller: true,
+    isOffer: true,
     overview: 'Discover the Island of the Gods. This immersive 6-day itinerary splits your stay between the lush spiritual rainforests of Ubud and the vibrant coastal breeze of Seminyak. Indulge in floating breakfasts, swing over Tegallalang rice paddies, and watch cliffside Kecak fire dances as the sun dips into the Indian Ocean.',
     highlights: [
       '2 Nights Private Pool Villa in Ubud + 3 Nights 5-Star Beachfront Resort in Seminyak',
@@ -474,13 +488,16 @@ export const INITIAL_PACKAGES: TravelPackage[] = [
     price: 119999,
     originalPrice: 145000,
     currency: '₹',
-    heroImage: 'https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/src/assets/images/pkg_swiss_alps_1796909575853.jpg',
     gallery: [
-      'https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=1000&q=80',
-      'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80',
-      'https://images.unsplash.com/photo-1527668752968-14dc70a27c95?auto=format&fit=crop&w=1000&q=80'
+      '/src/assets/images/pkg_swiss_alps_1796909575853.jpg'
     ],
     badge: 'Luxury',
+    category: 'international',
+    categories: ['international', 'honeymoon', 'adventure'],
+    isDomestic: false,
+    isBestSeller: true,
+    isOffer: false,
     overview: 'Witness postcard-perfect Switzerland on this premier 7-day alpine adventure. Board panoramic cogwheel trains to Jungfraujoch (3,454m), cruise pristine waters of Lake Lucerne, stroll historic wooden Chapel Bridge, and indulge in world-class Swiss fondue and chocolates.',
     highlights: [
       'Swiss Travel Pass 8-Day 1st Class with unlimited scenic trains, boats, and mountain railways',
@@ -547,12 +564,16 @@ export const INITIAL_PACKAGES: TravelPackage[] = [
     price: 32999,
     originalPrice: 42000,
     currency: '₹',
-    heroImage: 'https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1400&q=80',
+    heroImage: '/src/assets/images/pkg_kerala_backwaters_1796909575165.jpg',
     gallery: [
-      'https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1000&q=80',
-      'https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1000&q=80'
+      '/src/assets/images/pkg_kerala_backwaters_1796909575165.jpg'
     ],
     badge: 'Trending',
+    category: 'international',
+    categories: ['international', 'adventure', 'offers'],
+    isDomestic: false,
+    isBestSeller: false,
+    isOffer: true,
     overview: 'From the emerald waters of UNESCO Halong Bay to the glowing silk lanterns of ancient Hoi An, experience the very best of Vietnam. Cruise through towering limestone peaks on a luxury junk boat and taste world-famous pho and egg coffee.',
     highlights: [
       '2 Days / 1 Night Luxury Halong Bay Cruise with private balcony suite and kayaking',
@@ -576,7 +597,7 @@ export const INITIAL_PACKAGES: TravelPackage[] = [
       rating: 4.85,
       roomType: 'Deluxe Balcony Cabin & Riverside Suite',
       description: 'French colonial charm meeting traditional Vietnamese hospitality right by Thu Bon River and Halong waters.',
-      image: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=800&q=80'
+      image: '/src/assets/images/pkg_kerala_backwaters_1796909575165.jpg'
     },
     importantInfo: {
       visaPolicy: 'Vietnam 90-day E-Visa easily obtainable online.',
@@ -598,6 +619,352 @@ export const INITIAL_PACKAGES: TravelPackage[] = [
             description: 'Transfer to Hanoi Old Quarter hotel.',
             duration: '45 Mins',
             category: 'transit'
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'pkg-kerala-bliss',
+    name: 'Kerala Backwaters, Munnar Tea Hills & Houseboat',
+    destination: 'Munnar & Alleppey',
+    country: 'India',
+    tagline: '5 Days of misty tea plantations, private luxury Alleppey houseboat cruise, and Ayurvedic wellness.',
+    duration: '5 Days / 4 Nights',
+    daysCount: 5,
+    nightsCount: 4,
+    rating: 4.9,
+    reviewsCount: 684,
+    price: 18499,
+    originalPrice: 24999,
+    currency: '₹',
+    heroImage: '/src/assets/images/pkg_kerala_backwaters_1796909575165.jpg',
+    gallery: [
+      '/src/assets/images/pkg_kerala_backwaters_1796909575165.jpg',
+      '/src/assets/images/hero_adventure_banner_1796909574192.jpg'
+    ],
+    badge: 'Top Domestic',
+    category: 'domestic',
+    categories: ['domestic', 'honeymoon', 'weekend', 'offers'],
+    isDomestic: true,
+    isBestSeller: true,
+    isOffer: true,
+    overview: 'Unwind in God’s Own Country with misty Munnar hills, aromatic spice gardens in Thekkady, and an exclusive overnight stay aboard a deluxe traditional wooden houseboat gliding across serene Alleppey backwaters.',
+    highlights: [
+      'Private A/C Luxury Houseboat stay in Alleppey with all Kerala traditional meals',
+      'Munnar Eravikulam National Park & Tata Tea Museum guided visit',
+      'Periyar Lake wildlife boat safari in Thekkady',
+      'Kovalam or Marari Beach sunset leisure walk'
+    ],
+    inclusions: [
+      '4 Nights accommodation (Munnar Hill Resort + Private Houseboat)',
+      'Daily buffet breakfast & all freshly cooked houseboat meals',
+      'Private air-conditioned sedan for entire trip from Kochi',
+      'All sightseeing tolls, parking, and driver allowances'
+    ],
+    exclusions: [
+      'Airfare or train tickets to Kochi',
+      'Monument entry fees & optional Kathakali cultural show',
+      'Personal expenses and Ayurvedic spa upgrades'
+    ],
+    hotelInfo: {
+      name: 'Fragrant Nature Munnar & Spice Routes Houseboat',
+      rating: 4.85,
+      roomType: 'Valley View Suite & Premium Upper-Deck Cabin',
+      description: 'Panoramic valley views surrounded by misty tea estates paired with handcrafted luxury kettuvallam houseboats.',
+      image: '/src/assets/images/pkg_kerala_backwaters_1796909575165.jpg'
+    },
+    importantInfo: {
+      visaPolicy: 'Domestic Indian destination — Valid Aadhaar/Passport/Voter ID required.',
+      cancellationPolicy: '100% Free cancellation up to 5 days before arrival.',
+      paymentTerms: 'Book now at ₹2,999 token deposit; balance before check-in.',
+      bestTimeToVisit: 'September to March for cool hill breezes and lush greenery.'
+    },
+    itinerary: [
+      {
+        dayNumber: 1,
+        title: 'Arrival in Kochi & Scenic Drive to Munnar Hills',
+        theme: 'Waterfalls & Tea Valleys',
+        activities: [
+          {
+            id: 'act-k1-1',
+            time: '09:30 AM',
+            location: 'Kochi Airport (COK)',
+            title: 'Warm Welcome & Cheeyappara Waterfalls Stop',
+            description: 'Drive through winding spice-scented Western Ghats stopping at cascading waterfalls.',
+            duration: '4 Hours',
+            category: 'transit'
+          },
+          {
+            id: 'act-k1-2',
+            time: '04:00 PM',
+            location: 'Munnar Tea Gardens',
+            title: 'Tea Estate Sunset Walk',
+            description: 'Explore rolling emerald tea plantations and savor freshly brewed Nilgiri & cardamom tea.',
+            duration: '2 Hours',
+            category: 'sightseeing'
+          }
+        ]
+      },
+      {
+        dayNumber: 2,
+        title: 'Munnar Sightseeing & Echo Point',
+        theme: 'Alpine Mist & Wildlife',
+        activities: [
+          {
+            id: 'act-k2-1',
+            time: '09:00 AM',
+            location: 'Mattupetty Dam & Kundala Lake',
+            title: 'Speed Boating & Echo Point',
+            description: 'Enjoy scenic pedal boating surrounded by shola forests.',
+            duration: '3 Hours',
+            category: 'adventure'
+          }
+        ]
+      },
+      {
+        dayNumber: 3,
+        title: 'Alleppey Backwaters Luxury Houseboat Cruise',
+        theme: 'Serene Lagoons',
+        activities: [
+          {
+            id: 'act-k3-1',
+            time: '12:00 PM',
+            location: 'Alleppey Jetty',
+            title: 'Check-In to Private Deluxe Houseboat',
+            description: 'Cruise past emerald paddy fields, coconut groves, and village canals with freshly caught karimeen lunch.',
+            duration: '22 Hours',
+            cost: 'Included',
+            category: 'relaxation'
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'pkg-maldives-honeymoon',
+    name: 'Maldives Overwater Romance & Coral Lagoon Escape',
+    destination: 'Male & Ari Atoll',
+    country: 'Maldives',
+    tagline: '4 Days of overwater infinity pool villa, complimentary seaplane transfer, and candlelight beach dining.',
+    duration: '4 Days / 3 Nights',
+    daysCount: 4,
+    nightsCount: 3,
+    rating: 4.95,
+    reviewsCount: 418,
+    price: 64999,
+    originalPrice: 84000,
+    currency: '₹',
+    heroImage: '/src/assets/images/pkg_maldives_honeymoon_1796909591152.jpg',
+    gallery: [
+      '/src/assets/images/pkg_maldives_honeymoon_1796909591152.jpg',
+      '/src/assets/images/hero_adventure_banner_1796909574192.jpg'
+    ],
+    badge: 'Honeymoon Special',
+    category: 'honeymoon',
+    categories: ['international', 'honeymoon', 'offers'],
+    isDomestic: false,
+    isBestSeller: true,
+    isOffer: true,
+    overview: 'Celebrate love above crystal-clear turquoise lagoons. Stay in a private overwater villa with direct ocean ladder access, enjoy floating honeymoon breakfasts, sunset dolphin cruises, and snorkeling over vibrant coral gardens.',
+    highlights: [
+      '3 Nights Private Overwater Pool Villa with direct lagoon staircase',
+      'Complimentary honeymoon cake, bed decoration & beachfront dinner',
+      'Guided house-reef snorkeling & sunset dolphin spotting cruise',
+      'Roundtrip speedboat transfers from Male International Airport'
+    ],
+    inclusions: [
+      '3 Nights luxury resort accommodation (Half Board / All Inclusive option)',
+      'Speedboat airport transfers included',
+      'Complimentary kayaking, paddleboarding & snorkeling gear',
+      'Maldives Green Tax & all resort service charges'
+    ],
+    exclusions: [
+      'International flights to Male (MLE)',
+      'SCUBA diving certification & motorized jet-ski rentals'
+    ],
+    hotelInfo: {
+      name: 'Sun Siyam Olhuveli / Adaaran Prestige Vadoo',
+      rating: 4.95,
+      roomType: 'Sunrise Overwater Villa with Private Plunge Pool',
+      description: 'Adults-oriented luxury lagoon resort known for glowing bioluminescent beaches and overwater dining pavilions.',
+      image: '/src/assets/images/pkg_maldives_honeymoon_1796909591152.jpg'
+    },
+    importantInfo: {
+      visaPolicy: 'Free 30-day Visa on Arrival for Indian passport holders.',
+      cancellationPolicy: 'Free rescheduling up to 10 days before check-in.',
+      paymentTerms: 'Reserve with 25% deposit; zero-cost EMI available.',
+      bestTimeToVisit: 'November to April for calm turquoise waters and sunny skies.'
+    },
+    itinerary: [
+      {
+        dayNumber: 1,
+        title: 'Arrival in Male & Speedboat Transfer to Lagoon Resort',
+        theme: 'Turquoise Welcome',
+        activities: [
+          {
+            id: 'act-m1-1',
+            time: '11:30 AM',
+            location: 'Velana Airport (MLE)',
+            title: 'Luxury Speedboat Lagoon Transfer',
+            description: 'Skim across cobalt waters to your island resort with cold towel & tropical welcome drink.',
+            duration: '45 Mins',
+            category: 'transit'
+          },
+          {
+            id: 'act-m1-2',
+            time: '07:30 PM',
+            location: 'Coral Sandbank',
+            title: 'Candlelight Beach Dinner Under Stars',
+            description: 'Private 4-course seafood or vegetarian dinner on soft white sand.',
+            duration: '2 Hours',
+            cost: 'Included',
+            category: 'food'
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'pkg-goa-weekend',
+    name: 'Goa Sun, Sand & Heritage Boutique Weekend',
+    destination: 'North & South Goa',
+    country: 'India',
+    tagline: '4 Days of beachfront resort stay, sunset catamaran cruise, Fontainhas walk, and water sports.',
+    duration: '4 Days / 3 Nights',
+    daysCount: 4,
+    nightsCount: 3,
+    rating: 4.7,
+    reviewsCount: 890,
+    price: 11999,
+    originalPrice: 16500,
+    currency: '₹',
+    heroImage: '/src/assets/images/hero_adventure_banner_1796909574192.jpg',
+    gallery: [
+      '/src/assets/images/hero_adventure_banner_1796909574192.jpg',
+      '/src/assets/images/pkg_maldives_honeymoon_1796909591152.jpg'
+    ],
+    badge: 'Weekend Deal',
+    category: 'weekend',
+    categories: ['domestic', 'weekend', 'offers'],
+    isDomestic: true,
+    isBestSeller: false,
+    isOffer: true,
+    overview: 'Your quintessential long-weekend beach recharge. Split your afternoons between lively North Goa beach shacks and peaceful South Goa palm coves, complete with a Mandovi sunset cruise and colorful Latin Quarter heritage stroll.',
+    highlights: [
+      '3 Nights at 4-Star Boutique Beach Resort near Candolim / Baga',
+      'Dudhsagar Waterfalls & Spice Plantation day excursion',
+      'Mandovi River Sunset Catamaran Cruise with live music',
+      'Parasailing & Jet Ski combo pass at Calangute Beach'
+    ],
+    inclusions: [
+      '3 Nights boutique resort stay with daily breakfast',
+      'Roundtrip airport/railway station pickup & drop',
+      'Full-day North & South Goa sightseeing by private AC cab'
+    ],
+    exclusions: [
+      'Flights / Train tickets to GOI / GOX',
+      'Club entry cover charges & personal meals'
+    ],
+    hotelInfo: {
+      name: 'Taj Holiday Village / Seashell Beach Suites',
+      rating: 4.75,
+      roomType: 'Garden Pool View Cottage',
+      description: 'Steps away from golden sands with lagoon pool, coastal seafood grill, and Portuguese-inspired cottages.',
+      image: '/src/assets/images/hero_adventure_banner_1796909574192.jpg'
+    },
+    importantInfo: {
+      visaPolicy: 'Domestic travel — Carry government photo ID.',
+      cancellationPolicy: 'Free cancellation up to 4 days prior to check-in.',
+      paymentTerms: 'Instant booking confirmation at ₹1,999 advance.',
+      bestTimeToVisit: 'October to March for beach festivals and pleasant evenings.'
+    },
+    itinerary: [
+      {
+        dayNumber: 1,
+        title: 'Arrival in Goa & Calangute Beach Sunset',
+        theme: 'Coastal Chill',
+        activities: [
+          {
+            id: 'act-g1-1',
+            time: '02:00 PM',
+            location: 'Candolim Resort',
+            title: 'Check-in & Poolside Welcome',
+            description: 'Check in, unwind with tropical mocktails, and head out for beach sunset.',
+            duration: '3 Hours',
+            category: 'relaxation'
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'pkg-himachal-adventure',
+    name: 'Manali, Solang Valley & Atal Tunnel Snow Adventure',
+    destination: 'Manali & Kasol',
+    country: 'India',
+    tagline: '5 Days of Himalayan paragliding, Atal Tunnel Sissu snow trails, river rafting, and mountain cafes.',
+    duration: '5 Days / 4 Nights',
+    daysCount: 5,
+    nightsCount: 4,
+    rating: 4.85,
+    reviewsCount: 530,
+    price: 14499,
+    originalPrice: 19999,
+    currency: '₹',
+    heroImage: '/src/assets/images/pkg_swiss_alps_1796909575853.jpg',
+    gallery: [
+      '/src/assets/images/pkg_swiss_alps_1796909575853.jpg'
+    ],
+    badge: 'Adventure',
+    category: 'adventure',
+    categories: ['domestic', 'adventure', 'weekend'],
+    isDomestic: true,
+    isBestSeller: false,
+    isOffer: false,
+    overview: 'Built for thrill-seekers and mountain lovers! Soar above Solang Valley on a tandem paraglider, drive through the engineering marvel Atal Tunnel into Sissu Valley, conquer Kullu river rapids, and unwind in Old Manali’s cozy riverside cafes.',
+    highlights: [
+      'Solang Valley Zipline, ATV Ride & Paragliding options',
+      'Atal Tunnel & Sissu Waterfall snow excursion',
+      'Beas River White-Water Rafting in Kullu (7 km stretch)',
+      'Hadimba Devi Temple & Old Manali riverside cafe trail'
+    ],
+    inclusions: [
+      '4 Nights Himalayan Mountain Chalet stay with breakfast & dinner',
+      'Private SUV transfers & sightseeing across Manali & Solang',
+      'Bonfire evening with live acoustic music at resort'
+    ],
+    exclusions: [
+      'Volvo bus / Flight up to Bhuntar',
+      'Rohtang Pass permit & adventure activity equipment fees'
+    ],
+    hotelInfo: {
+      name: 'Span Resort & Spa / Snow Valley Pine Chalet',
+      rating: 4.8,
+      roomType: 'Apple Orchard Balcony Room',
+      description: 'Warm cedarwood mountain chalet overlooking snow-dusted Pir Panjal peaks and Beas River.',
+      image: '/src/assets/images/pkg_swiss_alps_1796909575853.jpg'
+    },
+    importantInfo: {
+      visaPolicy: 'Domestic India trip — Valid government ID required.',
+      cancellationPolicy: 'Free cancellation up to 5 days prior.',
+      paymentTerms: 'Pay 20% to lock mountain chalet.',
+      bestTimeToVisit: 'All year: Dec-Feb for snow, Mar-Jun for pleasant trekking & rafting.'
+    },
+    itinerary: [
+      {
+        dayNumber: 1,
+        title: 'Arrival in Manali & Old Manali Cafes',
+        theme: 'Pine Forests & Culture',
+        activities: [
+          {
+            id: 'act-h1-1',
+            time: '11:00 AM',
+            location: 'Hadimba Temple & Mall Road',
+            title: 'Cedar Forest Temple & Local Market',
+            description: 'Visit 16th-century pagoda-style Hadimba Temple surrounded by towering deodars.',
+            duration: '3 Hours',
+            category: 'cultural'
           }
         ]
       }

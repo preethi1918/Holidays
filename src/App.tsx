@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { Navbar, NavTab } from './components/Navbar';
+import { Navbar, NavTab, HolidayCategory } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { ToastContainer } from './components/Toast';
 import { WishlistDrawer } from './components/WishlistDrawer';
@@ -23,6 +23,8 @@ import { INITIAL_DESTINATIONS, INITIAL_PACKAGES, INITIAL_FLIGHTS, INITIAL_HOTELS
 export function App() {
   // Navigation & View State
   const [activeTab, setActiveTab] = useState<NavTab>('home');
+  const [activeCategory, setActiveCategory] = useState<HolidayCategory>('all');
+  const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedPackage, setSelectedPackage] = useState<TravelPackage | null>(INITIAL_PACKAGES[0]);
 
   // Search Context State
@@ -62,7 +64,7 @@ export function App() {
   const [bookingModalTarget, setBookingModalTarget] = useState<BookingTarget | null>(null);
   const [loadingFlights, setLoadingFlights] = useState(false);
   const [loadingHotels, setLoadingHotels] = useState(false);
-  const [loadingTrips, setLoadingTrips] = useState(false);
+  const [loadingTrips] = useState(false);
 
   // Toast Helper
   const showToast = useCallback((title: string, message: string, type: 'success' | 'error' | 'info' = 'info') => {
@@ -97,7 +99,7 @@ export function App() {
         if (tripsRes.status === 'fulfilled') setTrips(tripsRes.value);
         if (userRes.status === 'fulfilled') setUser(userRes.value);
         if (wishRes.status === 'fulfilled') setWishlistIds(wishRes.value);
-      } catch (e) {
+      } catch {
         console.warn('Initial data load completed with default fallbacks');
       }
     }
@@ -177,22 +179,27 @@ export function App() {
   };
 
   const handleSearchPackages = (destination: string) => {
-    setActiveTab('packages');
-    if (destination) {
-      const matched = packages.find(
-        (p) =>
-          p.destination.toLowerCase().includes(destination.toLowerCase()) ||
-          p.name.toLowerCase().includes(destination.toLowerCase())
-      );
-      if (matched) {
-        setSelectedPackage(matched);
-      }
+    if (destination && destination.trim()) {
+      setSearchQuery(destination.trim());
+      setActiveCategory('all');
+      setActiveTab('home');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      setActiveTab('packages');
     }
+  };
+
+  const handleHeaderSearchSubmit = (q: string) => {
+    setSearchQuery(q);
+    setActiveCategory('all');
+    setActiveTab('home');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleTriggerAiPlanner = (prompt: string) => {
     setAiPlannerInitialPrompt(prompt);
     setActiveTab('ai-planner');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   // Booking confirmed callback
@@ -209,7 +216,7 @@ export function App() {
         prev.map((t) => (t.id === tripId ? { ...t, status: 'cancelled' } : t))
       );
       showToast('Booking Cancelled', 'Your trip booking has been cancelled.', 'info');
-    } catch (err: any) {
+    } catch {
       showToast('Cancellation Error', 'Could not cancel booking.', 'error');
     }
   };
@@ -228,16 +235,25 @@ export function App() {
     }
   };
 
+  const activeTripsCount = trips.filter((t) => t.status === 'upcoming').length;
+
   return (
-    <div id="aerovoyage-app-root" className="min-h-screen flex flex-col bg-white text-neutral-900 font-sans antialiased selection:bg-amber-400 selection:text-neutral-950">
-      {/* 1. Global Navigation Bar */}
+    <div id="friendly-holidays-app-root" className="min-h-screen flex flex-col bg-[#F1F3F6] text-slate-900 font-sans antialiased selection:bg-[#FFE500] selection:text-slate-900">
+      {/* 1. Global Flipkart-Inspired Navigation Bar & Category Strip */}
       <Navbar
         activeTab={activeTab}
+        activeCategory={activeCategory}
         onSelectTab={(tab) => {
           setActiveTab(tab);
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
+        onSelectCategory={(cat) => {
+          setActiveCategory(cat);
+          setSearchQuery('');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
         wishlistCount={wishlistIds.length}
+        tripsCount={activeTripsCount}
         onOpenWishlist={() => setWishlistDrawerOpen(true)}
         onOpenAuth={(mode = 'login') => {
           setAuthModalMode(mode);
@@ -245,6 +261,15 @@ export function App() {
         }}
         user={user}
         onLogout={handleLogout}
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
+        onSearchSubmit={handleHeaderSearchSubmit}
+        packages={packages}
+        onSelectPackage={(pkg) => {
+          setSelectedPackage(pkg);
+          setActiveTab('package-details');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
       />
 
       {/* 2. Main Page Views */}
@@ -255,11 +280,21 @@ export function App() {
             destinations={destinations}
             packages={packages}
             wishlistIds={wishlistIds}
+            activeCategory={activeCategory}
+            searchQuery={searchQuery}
+            onSelectCategory={(cat) => {
+              setActiveCategory(cat);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            onClearSearch={() => setSearchQuery('')}
             onToggleWishlist={handleToggleWishlist}
             onSelectPackage={(pkg) => {
               setSelectedPackage(pkg);
               setActiveTab('package-details');
               window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            onBookPackage={(pkg) => {
+              setBookingModalTarget({ type: 'package', data: pkg });
             }}
             onSearchFlights={handleSearchFlights}
             onSearchHotels={handleSearchHotels}

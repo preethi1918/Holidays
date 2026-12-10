@@ -28,25 +28,25 @@ const QUICK_ACTIONS = [
     label: 'Plan a Trip',
     prompt: 'Plan a 5-day trip to Bali for 2 people under ₹60,000.',
     icon: Calendar,
-    color: 'bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100'
+    color: 'bg-blue-50 text-[#2874F0] border-blue-200 hover:bg-blue-100'
   },
   {
     label: 'Suggest Destinations',
     prompt: 'Suggest top trending travel destinations for this season.',
     icon: Compass,
-    color: 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100'
+    color: 'bg-yellow-50 text-slate-900 border-yellow-200 hover:bg-yellow-100'
   },
   {
     label: 'Budget Trip',
     prompt: 'What are the best budget-friendly destinations under ₹40,000?',
     icon: Wallet,
-    color: 'bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100'
+    color: 'bg-blue-50 text-[#2874F0] border-blue-200 hover:bg-blue-100'
   },
   {
     label: 'Create Itinerary',
     prompt: 'Create a 4-day itinerary for Dubai with sightseeing and dining.',
     icon: MapPin,
-    color: 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100'
+    color: 'bg-yellow-50 text-slate-900 border-yellow-200 hover:bg-yellow-100'
   }
 ];
 
@@ -240,37 +240,19 @@ export const AiChatbot: React.FC<AiChatbotProps> = ({ user, upcomingTrips, onSel
   return (
     <>
       {/* 1. Floating Circular Chatbot Button at Bottom-Right */}
-      <div className="fixed bottom-6 right-6 z-40 flex items-center">
-        {/* Subtle Tooltip on Hover */}
-        {!isOpen && (
-          <div className="hidden sm:block absolute right-16 mr-3 pointer-events-none transition-all duration-300 opacity-0 group-hover:opacity-100">
-            <div className="bg-neutral-900 text-white text-xs font-medium px-3 py-1.5 rounded-lg shadow-md whitespace-nowrap flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-[#FFC107]" />
-              <span>AI Travel Assistant</span>
-            </div>
-          </div>
-        )}
-
+      <div className="fixed bottom-16 md:bottom-6 right-5 z-40 flex items-center">
         <button
           id="ai-chatbot-toggle-btn"
           type="button"
           onClick={() => setIsOpen(!isOpen)}
-          className="group relative w-14 h-14 bg-emerald-600 hover:bg-emerald-700 text-white rounded-full shadow-xl hover:shadow-2xl flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 focus:outline-hidden focus:ring-4 focus:ring-emerald-400/40"
+          className="group relative w-13 h-13 md:w-14 md:h-14 bg-[#2874F0] hover:bg-[#1c5ed6] text-white rounded-full shadow-xl hover:shadow-2xl flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 focus:outline-hidden focus:ring-4 focus:ring-[#2874F0]/35 cursor-pointer"
           aria-label="Open AI Travel Assistant"
-          title="AI Travel Assistant"
+          title="Friendly Holidays AI Assistant"
         >
           {isOpen ? (
-            <X className="w-6 h-6 transition-transform duration-200 group-hover:rotate-90" />
+            <X className="w-6 h-6 transition-transform duration-200" />
           ) : (
-            <>
-              <div className="relative">
-                <Bot className="w-7 h-7 text-white" />
-                <span className="absolute -top-1 -right-1 flex h-3 w-3">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FFC107] opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-3 w-3 bg-[#FFC107] border-2 border-emerald-600"></span>
-                </span>
-              </div>
-            </>
+            <Bot className="w-7 h-7 text-[#FFE500]" />
           )}
         </button>
       </div>
@@ -284,27 +266,21 @@ export const AiChatbot: React.FC<AiChatbotProps> = ({ user, upcomingTrips, onSel
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.96 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="fixed z-50 inset-3 sm:inset-auto sm:bottom-24 sm:right-6 sm:w-[410px] sm:h-[620px] sm:max-h-[85vh] bg-white rounded-2xl shadow-2xl border border-gray-100 flex flex-col overflow-hidden"
+            className="fixed z-50 inset-3 sm:inset-auto sm:bottom-24 sm:right-6 sm:w-[410px] sm:h-[600px] sm:max-h-[82vh] bg-white rounded-md shadow-2xl border border-slate-200 flex flex-col overflow-hidden"
           >
             {/* Header */}
-            <div className="bg-white px-4 py-3.5 border-b border-gray-100 flex items-center justify-between shadow-xs">
+            <div className="bg-[#2874F0] text-white px-4 py-3.5 flex items-center justify-between shadow-xs">
               <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center text-white shadow-xs">
+                <div className="w-9 h-9 rounded-md bg-[#FFE500] flex items-center justify-center text-[#2874F0] shadow-xs">
                   <Bot className="w-5 h-5" />
                 </div>
                 <div>
-                  <div className="flex items-center space-x-2">
-                    <h3 className="font-bold text-gray-900 text-sm tracking-tight">
-                      AI Travel Assistant
-                    </h3>
-                    <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#FFC107] text-neutral-950 uppercase tracking-wider">
-                      AI
-                    </span>
-                  </div>
-                  <div className="flex items-center space-x-1.5 text-xs text-gray-500 mt-0.5">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <span className="font-medium text-emerald-700 text-[11px]">Online • Travel Consultant</span>
-                  </div>
+                  <h3 className="font-bold text-white text-sm tracking-tight">
+                    Friendly Holidays Assistant
+                  </h3>
+                  <p className="text-[11px] text-blue-100">
+                    Trip Planner · Budget & Itinerary Help
+                  </p>
                 </div>
               </div>
 
@@ -315,7 +291,7 @@ export const AiChatbot: React.FC<AiChatbotProps> = ({ user, upcomingTrips, onSel
                     type="button"
                     onClick={handleClearChat}
                     title="Clear conversation"
-                    className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
+                    className="p-2 text-blue-100 hover:text-white hover:bg-white/15 rounded-md transition-colors cursor-pointer"
                   >
                     <RotateCcw className="w-4 h-4" />
                   </button>
@@ -325,7 +301,7 @@ export const AiChatbot: React.FC<AiChatbotProps> = ({ user, upcomingTrips, onSel
                   type="button"
                   onClick={() => setIsOpen(false)}
                   title="Close assistant"
-                  className="p-2 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
+                  className="p-2 text-blue-100 hover:text-white hover:bg-white/15 rounded-md transition-colors cursor-pointer"
                 >
                   <ChevronDown className="w-5 h-5 hidden sm:block" />
                   <X className="w-5 h-5 sm:hidden" />
@@ -387,12 +363,12 @@ export const AiChatbot: React.FC<AiChatbotProps> = ({ user, upcomingTrips, onSel
                   className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}
                 >
                   <div
-                    className={`max-w-[85%] rounded-2xl p-3.5 text-sm shadow-xs ${
+                    className={`max-w-[85%] rounded-xl p-3.5 text-sm shadow-xs ${
                       msg.sender === 'user'
-                        ? 'bg-emerald-600 text-white rounded-br-xs'
+                        ? 'bg-[#2874F0] text-white rounded-br-xs'
                         : msg.isError
                         ? 'bg-red-50 text-red-900 border border-red-200 rounded-bl-xs'
-                        : 'bg-white text-gray-800 border border-gray-100 rounded-bl-xs'
+                        : 'bg-white text-slate-800 border border-slate-200 rounded-bl-xs'
                     }`}
                   >
                     {msg.sender === 'assistant' ? (
@@ -405,7 +381,7 @@ export const AiChatbot: React.FC<AiChatbotProps> = ({ user, upcomingTrips, onSel
 
                     <div
                       className={`text-[10px] mt-1.5 font-medium flex items-center justify-end ${
-                        msg.sender === 'user' ? 'text-emerald-200' : 'text-gray-400'
+                        msg.sender === 'user' ? 'text-blue-100' : 'text-slate-400'
                       }`}
                     >
                       {msg.timestamp}
@@ -503,15 +479,15 @@ export const AiChatbot: React.FC<AiChatbotProps> = ({ user, upcomingTrips, onSel
                   id="ai-chatbot-send-btn"
                   type="submit"
                   disabled={!inputMessage.trim() || loading}
-                  className="mr-2 p-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 disabled:hover:bg-emerald-600 text-white transition-all shadow-xs flex items-center justify-center"
+                  className="mr-2 p-2 rounded-sm bg-[#2874F0] hover:bg-[#1c5ed6] disabled:opacity-40 text-white transition-all shadow-xs flex items-center justify-center cursor-pointer"
                   aria-label="Send message"
                 >
                   <Send className="w-4 h-4" />
                 </button>
               </form>
-              <div className="mt-1.5 flex items-center justify-between text-[11px] text-gray-400 px-1">
+              <div className="mt-1.5 flex items-center justify-between text-[11px] text-slate-400 px-1">
                 <span>Press Enter to send, Shift+Enter for newline</span>
-                <span className="font-medium text-emerald-600">TravelWise AI</span>
+                <span className="font-semibold text-[#2874F0]">Friendly Holidays AI</span>
               </div>
             </div>
           </motion.div>
