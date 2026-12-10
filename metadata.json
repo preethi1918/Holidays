@@ -1,0 +1,6 @@
+{
+  "name": "AeroVoyage Travel Booking",
+  "description": "Commercial-grade travel and tourism booking platform featuring flight & hotel search, curated packages, interactive timelines, and AI-powered trip planning.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
